@@ -1,0 +1,175 @@
+# ─────────────────────────────────────────────────────────────────
+# Repo-root allow-list
+# ─────────────────────────────────────────────────────────────────
+# Nothing at the top level is tracked unless explicitly listed below.
+# This is the most important section: it stops you from ever committing
+# payload folders/files (CTF/, Badges/, slides/, PDFs, etc.) that you
+# might drop alongside the script when actually using it.
+#
+# To add a new top-level file to the repo, add another `!/<name>` line.
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/supercopy.sh
+
+# ─────────────────────────────────────────────────────────────────
+# macOS — the big one for you
+# ─────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.com.apple.timemachine.supported
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+.metadata_never_index
+.metadata_never_index_unless_rootfs
+.PKInstallSandboxManager
+.PKInstallSandboxManager-SystemSoftware
+# Custom Finder icon resource fork (literal file named "Icon\r")
+Icon?
+
+# ─────────────────────────────────────────────────────────────────
+# Windows / Linux artifacts (if anyone clones from another OS)
+# ─────────────────────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.Trash-*
+.fuse_hidden*
+.directory
+.nfs*
+
+# ─────────────────────────────────────────────────────────────────
+# Editor / IDE artifacts
+# ─────────────────────────────────────────────────────────────────
+# VSCode
+.vscode/
+*.code-workspace
+.history/
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sublime
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*.swn
+*~
+.netrwhist
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+
+# Emacs
+\#*\#
+.\#*
+.dir-locals.el
+
+# Nano
+*.save
+
+# Generic editor backups
+*.bak
+*.orig
+*.tmp
+
+# ─────────────────────────────────────────────────────────────────
+# Shell / runtime artifacts
+# ─────────────────────────────────────────────────────────────────
+# Note: supercopy.sh uses mktemp under $TMPDIR (/var/folders/...) for its
+# logs/state — those never land in the working directory, so we don't
+# need to ignore them here.
+*.log
+logs/
+.state/
+# Shellcheck cache
+.shellcheck/
+.shellcheck-cache/
+
+# ─────────────────────────────────────────────────────────────────
+# Secrets — paranoid catch-all. Nothing should ever land here, but
+# if someone test-runs the tool from inside the cloned repo with
+# real content, this prevents the worst categories from leaking.
+# ─────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.gpg
+*.asc
+secrets/
+credentials/
+.aws/
+.ssh/
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+known_hosts
+*_token
+*_secret
+
+# ─────────────────────────────────────────────────────────────────
+# Archive junk (in case someone unzips here)
+# ─────────────────────────────────────────────────────────────────
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tbz
+*.7z
+*.rar
+*.dmg
+*.iso
+
+# ─────────────────────────────────────────────────────────────────
+# Dev tooling, just in case the repo grows
+# ─────────────────────────────────────────────────────────────────
+node_modules/
+package-lock.json
+yarn.lock
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.python-version
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+.coverage
+.tox/
+build/
+dist/
+*.egg-info/
